@@ -73,14 +73,14 @@ main{max-width:1180px;margin:0 auto;padding:22px 20px 60px}
 .rows{border-top:1px solid var(--line)}
 .row{display:grid;grid-template-columns:150px 1fr 190px;gap:20px;align-items:center;
   padding:16px 12px;border-bottom:1px solid var(--line);transition:.15s}
-.row:hover{background:var(--surface)}
+.row:hover{background:var(--surface);cursor:pointer}
 .row .sym{font-family:var(--cond);font-weight:700;font-size:16px;letter-spacing:.04em}
 .row .cat{font-family:var(--mono);font-size:10px;color:var(--txt3);letter-spacing:.05em}
 .row .px{font-family:var(--mono);font-size:14px;margin-top:3px}
 .row .dl{font-family:var(--mono);font-size:11px;margin-left:6px}
 
-.metrics{display:flex;gap:26px;flex-wrap:wrap}
-.metric{min-width:118px}
+.metrics{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;max-width:620px}
+.metric{min-width:118px;flex:1 1 118px}
 .metric .k{font-family:var(--cond);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--txt3)}
 .metric .v{font-family:var(--mono);font-size:13px;margin-top:2px}
 
@@ -108,6 +108,178 @@ canvas{display:block;width:100%;height:420px}
 .chart-head .px{font-family:var(--mono);font-size:16px}
 .legend{display:flex;gap:18px;margin-top:12px;font-family:var(--mono);font-size:11px;color:var(--txt3)}
 .legend i{display:inline-block;width:14px;height:2px;vertical-align:middle;margin-right:6px}
+
+/* ---------- tech analysis ---------- */
+.ta{margin-top:30px;border-top:1px solid var(--line);padding-top:20px}
+.ta-head{display:flex;align-items:baseline;gap:10px;margin-bottom:18px}
+.ta-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 34px;margin-bottom:24px}
+.ta-col .ta-cap{font-family:var(--cond);font-weight:700;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--amber);padding-bottom:8px;border-bottom:1px solid var(--line)}
+.ta-line{display:grid;grid-template-columns:1fr auto 78px;gap:10px;align-items:center;
+  padding:9px 0;border-bottom:1px solid var(--line)}
+.ta-line .n{font-size:13px;color:var(--txt2)}
+.ta-line .v{font-family:var(--mono);font-size:13px;text-align:right}
+.ta-line .s{font-family:var(--cond);font-weight:600;font-size:10px;letter-spacing:.09em;
+  text-transform:uppercase;text-align:right}
+
+.tfrow{display:flex;border:1px solid var(--line);margin-bottom:24px}
+.tfcell{flex:1;padding:12px 14px;border-right:1px solid var(--line);text-align:center}
+.tfcell:last-child{border-right:none}
+.tfcell .k{font-family:var(--cond);font-size:10px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--txt3)}
+.tfcell .v{font-family:var(--mono);font-size:17px;margin-top:4px}
+
+.lv{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-bottom:24px}
+.lv .cap{font-family:var(--cond);font-size:10px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--txt3);margin-bottom:8px}
+.lv .val{font-family:var(--mono);font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}
+.lv .val em{font-style:normal;font-size:11px;color:var(--txt3);margin-left:8px}
+
+.tally{border:1px solid var(--line);padding:16px 18px}
+.tally .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.tally .top b{font-family:var(--cond);font-weight:700;font-size:14px;letter-spacing:.05em}
+.tally .top span{font-family:var(--mono);font-size:12px;color:var(--txt3)}
+.bar{display:flex;height:6px;gap:2px}
+.bar i{flex:1;border-radius:1px}
+.warn{margin-top:20px;padding:12px 14px;border-left:2px solid var(--amber);
+  font-size:12px;color:var(--txt3);line-height:1.6}
+
+/* ---------- analysis overlay ---------- */
+.amodal{background:var(--surface);border:1px solid var(--line);width:100%;max-width:660px;
+  max-height:88vh;display:flex;flex-direction:column;overflow:hidden}
+.a-bar-top{display:flex;align-items:center;gap:10px;padding:13px 20px;
+  border-bottom:1px solid var(--line);flex:0 0 auto;background:var(--surface)}
+.a-tag{font-family:var(--cond);font-weight:700;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--amber)}
+.a-meta{font-family:var(--mono);font-size:11px;color:var(--txt3)}
+.a-x{margin-left:auto;width:30px;height:30px;flex:0 0 auto;border:1px solid var(--line);
+  border-radius:2px;font-size:19px;line-height:1;color:var(--txt2);
+  display:flex;align-items:center;justify-content:center;transition:.15s}
+.a-x:hover{border-color:var(--down);color:var(--down)}
+
+#abody{overflow-y:auto;padding:22px 20px 26px}
+#abody::-webkit-scrollbar{width:8px}
+#abody::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+
+.a-head{margin-bottom:20px}
+.a-head h2{font-family:var(--cond);font-weight:700;font-size:26px;letter-spacing:.03em}
+.a-px{font-family:var(--mono);font-size:17px;color:var(--txt2);margin-top:2px}
+
+.a-verdict{display:flex;align-items:baseline;gap:12px;margin:16px 0 6px}
+.a-lab{font-family:var(--cond);font-weight:700;font-size:17px;letter-spacing:.04em}
+.a-score{font-family:var(--mono);font-size:13px;color:var(--txt3)}
+.a-sum{font-size:13px;color:var(--txt2);line-height:1.55;margin-bottom:18px}
+
+.a-bar{position:relative;height:8px;background:var(--bg);border:1px solid var(--line);
+  border-radius:2px;overflow:hidden;margin-bottom:22px}
+.a-bar-fill{position:absolute;top:0;bottom:0;transition:.3s}
+.a-bar-mid{position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--txt3)}
+
+.a-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));
+  gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:24px}
+.a-card{background:var(--surface);padding:11px 13px}
+.a-card-k{font-family:var(--cond);font-size:10px;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--txt3)}
+.a-card-v{font-family:var(--mono);font-size:15px;margin-top:3px}
+
+.a-cap{font-family:var(--cond);font-weight:700;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--amber);margin-bottom:10px}
+.a-factors{border-top:1px solid var(--line)}
+.a-f{display:grid;grid-template-columns:8px 1fr 54px;gap:12px;align-items:start;
+  padding:13px 0;border-bottom:1px solid var(--line)}
+.a-dot{width:8px;height:8px;border-radius:50%;margin-top:5px}
+.a-f-k{font-family:var(--cond);font-weight:600;font-size:13px;letter-spacing:.03em;margin-bottom:3px}
+.a-f-t{font-size:12px;color:var(--txt2);line-height:1.5}
+.a-f-w{font-family:var(--mono);font-size:13px;text-align:right;padding-top:1px}
+
+.a-fine{margin-top:22px;padding:12px 14px;border-left:2px solid var(--amber);
+  font-size:12px;color:var(--txt3);line-height:1.6}
+
+@media(max-width:760px){
+  .amodal{max-height:92vh}
+  #abody{padding:18px 15px 22px}
+  .a-head h2{font-size:22px}
+  .a-f{grid-template-columns:8px 1fr 48px;gap:9px}
+}
+
+/* ---------- calculator ---------- */
+.c-lead{max-width:600px;margin-bottom:26px}
+.c-lead h2{font-family:var(--cond);font-weight:700;font-size:24px;letter-spacing:.03em;margin-bottom:9px}
+.c-lead p{font-size:13px;color:var(--txt2);line-height:1.65}
+.c-wrap{display:grid;grid-template-columns:minmax(280px,340px) 1fr;gap:36px;align-items:start}
+.c-cap{font-family:var(--cond);font-weight:700;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--amber);padding-bottom:8px;border-bottom:1px solid var(--line);
+  margin-bottom:4px}
+.c-row{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.c-row>span{flex:1;font-size:13px;color:var(--txt2)}
+.c-row input,.c-row select{width:132px;flex:0 0 auto;padding:7px 9px;background:var(--bg);
+  border:1px solid var(--line);border-radius:2px;font-family:var(--mono);font-size:13px;text-align:right}
+.c-row select{text-align:left;width:158px;cursor:pointer}
+.c-row input:focus,.c-row select:focus{border-color:var(--amber);outline:none}
+.c-row input::-webkit-outer-spin-button,.c-row input::-webkit-inner-spin-button{
+  -webkit-appearance:none;margin:0}
+.c-row input[type=number]{-moz-appearance:textfield}
+
+.c-block{border:1px solid var(--line);margin-bottom:16px}
+.c-block-t{font-family:var(--cond);font-weight:700;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--txt3);padding:11px 16px;border-bottom:1px solid var(--line)}
+.c-hero{padding:18px 16px}
+.c-hero .k{font-family:var(--cond);font-size:11px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--txt3)}
+.c-hero .v{font-family:var(--mono);font-size:27px;color:var(--amber);margin-top:4px;line-height:1.15}
+.c-hero .u{font-family:var(--mono);font-size:13px;color:var(--txt2);margin-top:5px}
+.c-line{display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+  padding:10px 16px;border-top:1px solid var(--line)}
+.c-line .k{font-size:13px;color:var(--txt2)}
+.c-line .v{font-family:var(--mono);font-size:13px;text-align:right}
+.c-r{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line)}
+.c-r div{background:var(--surface);padding:11px 13px;text-align:center}
+.c-r .k{font-family:var(--cond);font-size:10px;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--txt3)}
+.c-r .v{font-family:var(--mono);font-size:14px;margin-top:3px}
+.c-alert{border:1px solid var(--down);border-left-width:3px;padding:12px 15px;margin-bottom:16px}
+.c-alert b{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--down);display:block;margin-bottom:5px}
+.c-alert p{font-size:12px;color:var(--txt2);line-height:1.6}
+.c-alert.soft{border-color:var(--amber)}
+.c-alert.soft b{color:var(--amber)}
+
+@media(max-width:860px){
+  .c-wrap{grid-template-columns:1fr;gap:26px}
+  .c-row input{width:118px}
+  .c-row select{width:146px}
+}
+
+/* ---------- info ---------- */
+.i-lead{max-width:640px;margin-bottom:32px}
+.i-lead h2{font-family:var(--cond);font-weight:700;font-size:24px;letter-spacing:.03em;margin-bottom:10px}
+.i-lead p{font-size:13px;color:var(--txt2);line-height:1.65}
+.i-group{margin-bottom:34px}
+.i-cap{font-family:var(--cond);font-weight:700;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--amber);padding-bottom:9px;border-bottom:1px solid var(--line)}
+details.i-t{border-bottom:1px solid var(--line)}
+details.i-t summary{list-style:none;cursor:pointer;padding:13px 26px 13px 0;position:relative;
+  display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;transition:.15s}
+details.i-t summary::-webkit-details-marker{display:none}
+details.i-t summary:hover{color:var(--amber)}
+details.i-t summary::after{content:'+';position:absolute;right:4px;top:12px;
+  font-family:var(--mono);font-size:15px;color:var(--txt3)}
+details.i-t[open] summary::after{content:'−';color:var(--amber)}
+.i-term{font-family:var(--mono);font-size:14px;font-weight:500}
+.i-gloss{font-size:12px;color:var(--txt3)}
+.i-body{padding:2px 26px 20px 0;max-width:660px}
+.i-body p{font-size:13px;color:var(--txt2);line-height:1.7;margin-bottom:11px}
+.i-body p:last-child{margin-bottom:0}
+.i-body b{color:var(--txt);font-weight:600}
+.i-body .i-how{border-left:2px solid var(--line);padding:3px 0 3px 13px;color:var(--txt3);font-size:12px}
+.i-body ul{margin:0 0 11px 17px}
+.i-body li{font-size:13px;color:var(--txt2);line-height:1.65;margin-bottom:5px}
+.i-scale{display:flex;margin:14px 0;border:1px solid var(--line)}
+.i-scale div{flex:1;padding:8px 10px;border-right:1px solid var(--line);text-align:center}
+.i-scale div:last-child{border-right:none}
+.i-scale .z{font-family:var(--mono);font-size:12px}
+.i-scale .w{font-family:var(--cond);font-size:10px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--txt3);margin-top:2px}
 
 /* ---------- news ---------- */
 .news-head{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
@@ -155,6 +327,11 @@ canvas{display:block;width:100%;height:420px}
 .modal .acts button:hover{background:var(--hover)}
 
 @media(max-width:760px){
+  .ta-grid,.lv{grid-template-columns:1fr;gap:0}
+  .ta-col+.ta-col{margin-top:22px}
+  .lv>div+div{margin-top:18px}
+  .tfrow{flex-wrap:wrap}
+  .tfcell{flex:1 1 33%}
   .row{grid-template-columns:1fr;gap:12px}
   .verdict{text-align:left}
   .metrics{gap:18px}
@@ -179,6 +356,8 @@ canvas{display:block;width:100%;height:420px}
   <button class="tab on" data-p="forecast">Прогнози</button>
   <button class="tab" data-p="chart">Графіки</button>
   <button class="tab" data-p="news">Новини</button>
+  <button class="tab" data-p="calc">Калькулятор</button>
+  <button class="tab" data-p="info">Інфо</button>
 </nav>
 
 <main>
@@ -206,13 +385,78 @@ canvas{display:block;width:100%;height:420px}
       <span><i style="background:var(--txt3)"></i>EMA 50</span>
       <span id="c-info"></span>
     </div>
+    <div id="ta"></div>
   </section>
 
   <section class="panel" id="p-news">
     <div class="news-head" id="filters"></div>
     <div id="news"></div>
   </section>
+
+  <section class="panel" id="p-calc">
+    <div class="c-lead">
+      <h2>Розмір позиції</h2>
+      <p>Рахує обсяг угоди від суми, якою ти готовий ризикнути, і відстані до стопу.
+      Усі параметри задаєш ти — калькулятор лише виконує арифметику.</p>
+    </div>
+
+    <div class="c-wrap">
+      <div class="c-form">
+        <div class="c-cap">Рахунок</div>
+        <label class="c-row"><span>Депозит, USDT</span>
+          <input type="number" id="k-dep" value="1000" min="0" step="any"></label>
+        <label class="c-row"><span>Ризик на угоду, %</span>
+          <input type="number" id="k-risk" value="1" min="0.01" max="100" step="0.1"></label>
+
+        <div class="c-cap" style="margin-top:22px">Угода</div>
+        <label class="c-row"><span>Актив</span>
+          <select id="k-sym"></select></label>
+        <label class="c-row"><span>Напрямок</span>
+          <select id="k-side">
+            <option value="long">Лонг — на зростання</option>
+            <option value="short">Шорт — на падіння</option>
+          </select></label>
+        <label class="c-row"><span>Ціна входу</span>
+          <input type="number" id="k-entry" step="any" min="0"></label>
+
+        <div class="c-cap" style="margin-top:22px">Стоп-лос</div>
+        <label class="c-row"><span>Спосіб</span>
+          <select id="k-mode">
+            <option value="atr">Через ATR</option>
+            <option value="pct">Відсоток від входу</option>
+            <option value="abs">Конкретна ціна</option>
+          </select></label>
+        <label class="c-row" id="w-atr"><span>Множник ATR</span>
+          <input type="number" id="k-atr" value="2" min="0.1" step="0.1"></label>
+        <label class="c-row" id="w-pct" hidden><span>Відстань, %</span>
+          <input type="number" id="k-pct" value="5" min="0.01" step="0.1"></label>
+        <label class="c-row" id="w-abs" hidden><span>Ціна стопу</span>
+          <input type="number" id="k-abs" step="any" min="0"></label>
+
+        <div class="c-cap" style="margin-top:22px">Плече</div>
+        <label class="c-row"><span>Кратність</span>
+          <input type="number" id="k-lev" value="1" min="1" max="125" step="1"></label>
+      </div>
+
+      <div class="c-out" id="k-out"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="p-info">
+    <div id="info"></div>
+  </section>
 </main>
+
+<div class="veil" id="aveil">
+  <div class="amodal">
+    <div class="a-bar-top">
+      <span class="a-tag">Теханаліз</span>
+      <span class="a-meta">денний таймфрейм · Bybit</span>
+      <button class="a-x" id="aclose" aria-label="Закрити">×</button>
+    </div>
+    <div id="abody"></div>
+  </div>
+</div>
 
 <div class="veil" id="veil">
   <div class="modal">
@@ -299,12 +543,71 @@ function atr(h,l,c,n=14){
   return a;
 }
 
+function macd(c, f=12, s=26, sg=9){
+  if(c.length < s+sg) return null;
+  const ef = ema(c,f), es = ema(c,s);
+  const line = [];
+  for(let i=0;i<c.length;i++){
+    if(ef[i]==null || es[i]==null) continue;
+    line.push(ef[i]-es[i]);
+  }
+  if(line.length < sg) return null;
+  const sig = ema(line, sg);
+  const hist = line.map((v,i)=> sig[i]!=null ? v-sig[i] : null).filter(v=>v!=null);
+  return {
+    line: line[line.length-1],
+    signal: sig[sig.length-1],
+    hist: hist[hist.length-1],
+    prev: hist[hist.length-2] ?? null
+  };
+}
+
+function stoch(h,l,c,n=14,d=3){
+  if(c.length < n+d) return null;
+  const k=[];
+  for(let i=n-1;i<c.length;i++){
+    let hh=-Infinity, ll=Infinity;
+    for(let j=i-n+1;j<=i;j++){ if(h[j]>hh)hh=h[j]; if(l[j]<ll)ll=l[j]; }
+    k.push(hh===ll ? 50 : (c[i]-ll)/(hh-ll)*100);
+  }
+  const dv = k.slice(-d).reduce((a,b)=>a+b,0)/d;
+  return {k: k[k.length-1], d: dv};
+}
+
+function boll(c,n=20,m=2){
+  if(c.length < n) return null;
+  const s = c.slice(-n);
+  const mid = s.reduce((a,b)=>a+b,0)/n;
+  const sd = Math.sqrt(s.reduce((a,b)=>a+(b-mid)**2,0)/n);
+  const up = mid+m*sd, lo = mid-m*sd, last = c[c.length-1];
+  return {up, lo, mid, b: up===lo ? 0.5 : (last-lo)/(up-lo), width: (up-lo)/mid*100};
+}
+
+function levels(h,l,price,look=3){
+  const res=[], sup=[];
+  for(let i=look;i<h.length-look;i++){
+    let isH=true, isL=true;
+    for(let j=i-look;j<=i+look;j++){
+      if(j===i) continue;
+      if(h[j]>=h[i]) isH=false;
+      if(l[j]<=l[i]) isL=false;
+    }
+    if(isH && h[i]>price) res.push(h[i]);
+    if(isL && l[i]<price) sup.push(l[i]);
+  }
+  return {
+    res: [...new Set(res)].sort((a,b)=>a-b).slice(0,2),
+    sup: [...new Set(sup)].sort((a,b)=>b-a).slice(0,2)
+  };
+}
+
 /* ---------- format ---------- */
 function money(v){
   if(v == null || !isFinite(v)) return '—';
   const a = Math.abs(v);
-  const d = a >= 1000 ? 2 : a >= 1 ? 3 : a >= 0.01 ? 5 : 8;
-  return v.toLocaleString('uk-UA',{minimumFractionDigits:d, maximumFractionDigits:d});
+  const d = a >= 100 ? 2 : a >= 1 ? 4 : a >= 0.01 ? 5 : 8;
+  // біржовий формат: кома — тисячі, крапка — десяткові
+  return v.toLocaleString('en-US',{minimumFractionDigits:d, maximumFractionDigits:d});
 }
 function pct(v){ return (v>=0?'+':'') + v.toFixed(2) + '%'; }
 function tone(v){ return v>0?'var(--up)':v<0?'var(--down)':'var(--txt2)'; }
@@ -355,18 +658,23 @@ async function loadStats(){
   stats = {};
   await Promise.all(watch.map(async w => {
     try{
-      const r = await bybit(`kline?category=${w.cat}&symbol=${w.sym}USDT&interval=D&limit=200`);
+      const r = await bybit(`kline?category=${w.cat}&symbol=${w.sym}USDT&interval=D&limit=400`);
       const k = (r.list||[]).slice().reverse();   // Bybit віддає від нових до старих
       if(k.length < 30) return;
       const c = k.map(x=>+x[4]), h = k.map(x=>+x[2]), l = k.map(x=>+x[3]);
-      const e20 = ema(c,20), e50 = ema(c,50);
+      const e20 = ema(c,20), e50 = ema(c,50), e200 = ema(c,200);
       const a = atr(h,l,c,14);
+      const n = c.length;
       stats[w.sym] = {
         rsi: rsi(c,14),
-        ema20: e20[e20.length-1] ?? null,
-        ema50: e50[e50.length-1] ?? null,
-        atrPct: a ? a / c[c.length-1] * 100 : null,
-        last: c[c.length-1]
+        ema20: e20[n-1] ?? null,
+        ema50: e50[n-1] ?? null,
+        ema200: e200[n-1] ?? null,
+        atr: a,
+        atrPct: a ? a / c[n-1] * 100 : null,
+        mom7: n > 7 ? (c[n-1] - c[n-8]) / c[n-8] * 100 : null,
+        bars: n,
+        last: c[n-1]
       };
     }catch(e){}
   }));
@@ -449,14 +757,19 @@ function readout(s){
   if(!s || s.rsi == null) return {lab:'Нема даних', col:'var(--txt3)', sub:''};
   const up = s.ema20 != null && s.ema50 != null && s.ema20 > s.ema50;
   const above = s.ema20 != null && s.last > s.ema20;
+  const hot = s.rsi > 70, cold = s.rsi < 30;
   let lab, col;
-  if(up && above){ lab='Висхідний'; col='var(--up)'; }
-  else if(!up && !above){ lab='Спадний'; col='var(--down)'; }
-  else { lab='Змішаний'; col='var(--amber)'; }
-  const zone = s.rsi > 70 ? 'RSI у зоні перекупленості'
-             : s.rsi < 30 ? 'RSI у зоні перепроданості'
-             : 'RSI нейтральний';
-  return {lab, col, sub: zone};
+  if(up && above && hot)        { lab='Перегрітий ріст'; col='var(--amber)'; }
+  else if(up && above)          { lab='Висхідний';       col='var(--up)'; }
+  else if(!up && !above && cold){ lab='Перепроданий';    col='var(--amber)'; }
+  else if(!up && !above)        { lab='Спадний';         col='var(--down)'; }
+  else if(up && !above)         { lab='Відкат у тренді'; col='var(--txt2)'; }
+  else                          { lab='Відскок';         col='var(--txt2)'; }
+  const gap = s.ema20 ? (s.last - s.ema20)/s.ema20*100 : null;
+  const sub = gap != null
+    ? (gap >= 0 ? 'на ' : '') + Math.abs(gap).toFixed(1) + '% ' + (gap>=0?'вище':'нижче') + ' EMA20'
+    : '';
+  return {lab, col, sub};
 }
 
 function renderRows(){
@@ -469,7 +782,8 @@ function renderRows(){
     const q = quotes[w.sym], s = stats[w.sym], v = readout(s);
     const trend = s && s.ema20 != null && s.ema50 != null
       ? (s.ema20 > s.ema50 ? 'EMA20 > EMA50' : 'EMA20 < EMA50') : '—';
-    return `<div class="row">
+    const dist = s && s.ema20 ? (s.last - s.ema20)/s.ema20*100 : null;
+    return `<div class="row" data-go="${w.sym}">
       <div>
         <div class="sym">${w.sym}<button class="kill" data-k="${w.sym}" title="Прибрати">×</button></div>
         <div class="cat">${w.sym}USDT · ${w.cat === 'linear' ? 'PERP' : 'SPOT'}</div>
@@ -489,17 +803,170 @@ function renderRows(){
           <div class="k">ATR 14</div>
           <div class="v">${s&&s.atrPct!=null?s.atrPct.toFixed(2)+'%':'—'}</div>
         </div>
+        <div class="metric">
+          <div class="k">До EMA20</div>
+          <div class="v" style="color:${dist!=null?tone(dist):''}">${dist!=null?pct(dist):'—'}</div>
+        </div>
       </div>
       <div class="verdict">
         <span class="lab" style="color:${v.col};border-color:${v.col}">${v.lab}</span>
         <div class="sub">${v.sub}</div>
+        <button class="dig" data-a="${w.sym}">Розбір →</button>
       </div>
     </div>`;
   }).join('');
 
+  el.querySelectorAll('.row').forEach(r=>{
+    r.onclick = ()=>{
+      active = r.dataset.go;
+      renderTape(); renderNews();
+      document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+      document.querySelectorAll('.panel').forEach(x=>x.classList.remove('on'));
+      document.querySelector('.tab[data-p="chart"]').classList.add('on');
+      document.getElementById('p-chart').classList.add('on');
+      renderChart();
+      window.scrollTo({top:0, behavior:'smooth'});
+    };
+  });
+  el.querySelectorAll('.dig').forEach(b=>{
+    b.onclick = e => { e.stopPropagation(); openAnalysis(b.dataset.a); };
+  });
   el.querySelectorAll('.kill').forEach(b=>{
     b.onclick = e => { e.stopPropagation(); removeToken(b.dataset.k); };
   });
+}
+
+/* ---------- технічний розбір ---------- */
+const MAXW = 90;   // сума модулів усіх факторів
+
+function analyse(sym){
+  const s = stats[sym];
+  if(!s || s.rsi == null) return null;
+  const f = [];
+  const p = s.last;
+
+  if(s.ema50 != null){
+    const on = p > s.ema50;
+    f.push({ w: on?25:-25, k:'Ціна проти EMA50',
+      t:`Ціна ${money(p)} ${on?'вище':'нижче'} EMA50 (${money(s.ema50)}) — ${on?'покупці контролюють тренд':'продавці контролюють тренд'}` });
+  }
+  if(s.ema20 != null && s.ema50 != null){
+    const on = s.ema20 > s.ema50;
+    f.push({ w: on?20:-20, k:'Перетин EMA20 / EMA50',
+      t:`Швидка EMA20 ${on?'вище':'нижче'} повільної EMA50 — ${on?'висхідний імпульс':'спадний імпульс'}` });
+  }
+  if(s.ema50 != null && s.ema200 != null){
+    const on = s.ema50 > s.ema200;
+    f.push({ w: on?15:-15, k:'Перетин EMA50 / EMA200',
+      t: on ? '«Золотий хрест»: середньостроковий тренд бичачий'
+            : '«Хрест смерті»: середньостроковий тренд ведмежий' });
+  }
+  const r = s.rsi;
+  let rw, rt;
+  if(r > 70){ rw=-15; rt='Зона перекупленості (>70) — ризик відкатної корекції'; }
+  else if(r < 30){ rw=15; rt='Зона перепроданості (<30) — простір для відскоку'; }
+  else if(r > 55){ rw=5; rt='Вище середини — імпульс на боці покупців'; }
+  else if(r < 45){ rw=-5; rt='Нижче середини — імпульс на боці продавців'; }
+  else { rw=0; rt='Нейтральна зона — вираженого імпульсу немає'; }
+  f.push({ w:rw, k:`RSI(14) = ${r.toFixed(0)}`, t:rt });
+
+  if(s.mom7 != null){
+    const m = s.mom7;
+    const w = m > 5 ? 15 : m > 0 ? 7 : m > -5 ? -7 : -15;
+    f.push({ w, k:'Моментум за 7 днів',
+      t:`${m>=0?'Зростання':'Падіння'} ${pct(m)} за тиждень` });
+  }
+
+  const raw = f.reduce((a,b)=>a+b.w,0);
+  const score = Math.round(raw / MAXW * 100);
+  let lab, col, sum;
+  if(score >= 50){ lab='Бичачий'; col='var(--up)';
+    sum='Індикатори переважно вказують на перевагу покупців. Технічно — нахил у бік зростання.'; }
+  else if(score >= 20){ lab='Помірно бичачий'; col='var(--up)';
+    sum='Перевага на боці покупців, але сигнал не одностайний — частина індикаторів проти.'; }
+  else if(score > -20){ lab='Нейтральний'; col='var(--txt2)';
+    sum='Індикатори суперечать один одному. Чіткого технічного нахилу зараз немає.'; }
+  else if(score > -50){ lab='Помірно ведмежий'; col='var(--down)';
+    sum='Перевага на боці продавців, але сигнал не одностайний.'; }
+  else { lab='Ведмежий'; col='var(--down)';
+    sum='Індикатори переважно вказують на перевагу продавців. Технічно — нахил у бік зниження.'; }
+
+  return {f, score, lab, col, sum, s};
+}
+
+function closeAnalysis(){
+  const v = document.getElementById('aveil');
+  if(!v.classList.contains('on')) return;
+  v.classList.remove('on');
+  document.body.style.overflow = '';
+}
+
+function openAnalysis(sym){
+  const a = analyse(sym);
+  const box = document.getElementById('abody');
+  if(!a){
+    box.innerHTML = `<div class="state"><b>Недостатньо даних</b>Для ${esc(sym)} не вистачає історії свічок.</div>`;
+    document.getElementById('aveil').classList.add('on');
+    return;
+  }
+  const s = a.s;
+  const half = Math.abs(a.score)/2;             // 0..50 від центру
+  const cards = [
+    ['RSI (14)', s.rsi.toFixed(0), s.rsi>70?'var(--down)':s.rsi<30?'var(--up)':''],
+    ['EMA 20', s.ema20!=null?'$'+money(s.ema20):'—',''],
+    ['EMA 50', s.ema50!=null?'$'+money(s.ema50):'—',''],
+    ['EMA 200', s.ema200!=null?'$'+money(s.ema200):'—',''],
+    ['ATR (14)', s.atrPct!=null?s.atrPct.toFixed(2)+'%':'—',''],
+    ['Зміна 7д', s.mom7!=null?pct(s.mom7):'—', s.mom7!=null?tone(s.mom7):'']
+  ];
+
+  box.innerHTML = `
+    <div class="a-top">
+      <div>
+        <h2>${esc(sym)}/USDT</h2>
+        <div class="a-px num">$${money(s.last)}</div>
+      </div>
+      <div class="a-verdict">
+        <div class="a-lab" style="color:${a.col}">${a.lab}</div>
+        <div class="a-score num">баланс ${a.score>=0?'+':''}${a.score}</div>
+      </div>
+    </div>
+    <div class="a-bar">
+      <div class="a-bar-mid"></div>
+      <div class="a-bar-fill" style="
+        background:${a.col};
+        ${a.score>=0 ? `left:50%;width:${half}%` : `right:50%;width:${half}%`}"></div>
+    </div>
+    <p class="a-sum">${a.sum}</p>
+
+    <div class="a-head">Що дає таку оцінку</div>
+    <div class="a-factors">
+      ${a.f.map(x=>`
+        <div class="a-f">
+          <span class="a-dot" style="background:${x.w>0?'var(--up)':x.w<0?'var(--down)':'var(--txt3)'}"></span>
+          <div class="a-f-body">
+            <div class="a-f-k">${x.k}</div>
+            <div class="a-f-t">${x.t}</div>
+          </div>
+          <div class="a-f-w num" style="color:${x.w>0?'var(--up)':x.w<0?'var(--down)':'var(--txt3)'}">${x.w>0?'+':''}${x.w}</div>
+        </div>`).join('')}
+    </div>
+
+    <div class="a-head">Показники</div>
+    <div class="a-cards">
+      ${cards.map(([k,v,c])=>`
+        <div class="a-card">
+          <div class="a-card-k">${k}</div>
+          <div class="a-card-v num" ${c?`style="color:${c}"`:''}>${v}</div>
+        </div>`).join('')}
+    </div>
+
+    <p class="a-fine">Розрахунок за ${s.bars} денними свічками Bybit. Це зважена сума технічних
+    індикаторів — опис того, що вже сталося на графіку. Індикатори не передбачають ціну
+    й не враховують ні новин, ні твоєї позиції та ризику.</p>`;
+
+  document.getElementById('aveil').classList.add('on');
+  document.body.style.overflow = 'hidden';
 }
 
 /* ---------- render: chart ---------- */
@@ -521,7 +988,7 @@ async function renderChart(){
   dl.textContent = q ? pct(q.pct) : '';
   dl.style.color = q ? tone(q.pct) : '';
   document.getElementById('c-info').textContent = '';
-  if(!w){ clearCv(cv); return; }
+  if(!w){ clearCv(cv); document.getElementById('ta').innerHTML=''; return; }
 
   try{
     const d = await klines(w.sym, w.cat, tf);
@@ -531,6 +998,7 @@ async function renderChart(){
     clearCv(cv);
     document.getElementById('c-info').textContent = 'Не вдалось завантажити свічки';
   }
+  renderTA();
 }
 
 function clearCv(cv){
@@ -613,6 +1081,415 @@ function draw(cv, d){
     });
     g.stroke();
   });
+}
+
+/* ---------- tech analysis panel ---------- */
+const TF_LABEL = {'15':'15х','60':'1Г','240':'4Г','D':'1Д','W':'1Т'};
+
+function sig(bull){ return bull===0
+  ? {t:'нейтр.', c:'var(--txt3)'}
+  : bull>0 ? {t:'бичачий', c:'var(--up)'} : {t:'ведмежий', c:'var(--down)'}; }
+
+function taLine(name, val, bull){
+  const s = sig(bull);
+  return `<div class="ta-line"><span class="n">${name}</span>
+    <span class="v">${val}</span>
+    <span class="s" style="color:${s.c}">${s.t}</span></div>`;
+}
+
+async function renderTA(){
+  const box = document.getElementById('ta');
+  const w = watch.find(x=>x.sym===active);
+  if(!w){ box.innerHTML=''; return; }
+  box.innerHTML = `<div class="ta"><div class="state">Рахую індикатори…</div></div>`;
+
+  let d;
+  try{ d = await klines(w.sym, w.cat, tf); }
+  catch(e){ box.innerHTML = `<div class="ta"><div class="state"><b>Теханаліз недоступний</b>Не вдалось отримати свічки.</div></div>`; return; }
+  if(d.length < 60){ box.innerHTML = `<div class="ta"><div class="state"><b>Замало історії</b>Для розрахунку потрібно щонайменше 60 свічок.</div></div>`; return; }
+
+  const c = d.map(k=>k.c), h = d.map(k=>k.h), l = d.map(k=>k.l), v = d.map(k=>k.v);
+  const last = c[c.length-1];
+  const R = rsi(c,14), M = macd(c), S = stoch(h,l,c), B = boll(c);
+  const e20a = ema(c,20), e50a = ema(c,50);
+  const e20 = e20a[e20a.length-1], e50 = e50a[e50a.length-1];
+  const A = atr(h,l,c,14);
+  const volAvg = v.slice(-21,-1).reduce((a,b)=>a+b,0)/20;
+  const volRel = volAvg ? v[v.length-1]/volAvg : null;
+  const L = levels(h,l,last);
+
+  // мультитаймфрейм RSI
+  const mtf = await Promise.all(['60','240','D'].map(async iv=>{
+    try{
+      const k = await klines(w.sym, w.cat, iv);
+      return {iv, r: rsi(k.map(x=>x.c),14)};
+    }catch(e){ return {iv, r:null}; }
+  }));
+
+  // підрахунок сигналів
+  const flags = [
+    R != null ? (R>70?-1:R<30?1:R>50?1:-1) : 0,
+    M ? (M.hist>0?1:-1) : 0,
+    M && M.prev != null ? (M.hist>M.prev?1:-1) : 0,
+    S ? (S.k>80?-1:S.k<20?1:S.k>S.d?1:-1) : 0,
+    B ? (B.b>0.95?-1:B.b<0.05?1:B.b>0.5?1:-1) : 0,
+    (e20 && e50) ? (e20>e50?1:-1) : 0,
+    e20 ? (last>e20?1:-1) : 0
+  ];
+  const bull = flags.filter(x=>x>0).length;
+  const total = flags.filter(x=>x!==0).length;
+  const ratio = total ? bull/total : .5;
+  const mood = ratio>=.72 ? {t:'Переважно бичачий', c:'var(--up)'}
+             : ratio<=.28 ? {t:'Переважно ведмежий', c:'var(--down)'}
+             : {t:'Змішаний', c:'var(--amber)'};
+
+  const fmtLv = (arr, dir) => arr.length
+    ? arr.map(p=>`<div class="val">${money(p)}<em>${(Math.abs(p-last)/last*100).toFixed(1)}% ${dir}</em></div>`).join('')
+    : `<div class="val" style="color:var(--txt3)">не знайдено в межах вибірки</div>`;
+
+  box.innerHTML = `<div class="ta">
+    <div class="ta-head">
+      <span class="eyebrow" style="color:var(--amber)">Теханаліз</span>
+      <span class="eyebrow">${w.sym}/USDT · ${TF_LABEL[tf]} · Bybit</span>
+    </div>
+
+    <div class="ta-grid">
+      <div class="ta-col">
+        <div class="ta-cap">Осцилятори</div>
+        ${taLine('RSI (14)', R!=null?R.toFixed(1):'—', R!=null?(R>70?-1:R<30?1:R>50?1:-1):0)}
+        ${taLine('Stochastic %K', S?S.k.toFixed(1):'—', S?(S.k>80?-1:S.k<20?1:S.k>S.d?1:-1):0)}
+        ${taLine('Stochastic %D', S?S.d.toFixed(1):'—', 0)}
+        ${taLine('%B Боллінджера', B?B.b.toFixed(2):'—', B?(B.b>0.95?-1:B.b<0.05?1:B.b>0.5?1:-1):0)}
+      </div>
+      <div class="ta-col">
+        <div class="ta-cap">Тренд і волатильність</div>
+        ${taLine('MACD', M?M.line.toFixed(4):'—', M?(M.line>M.signal?1:-1):0)}
+        ${taLine('Гістограма MACD', M?M.hist.toFixed(4):'—', M&&M.prev!=null?(M.hist>M.prev?1:-1):0)}
+        ${taLine('EMA 20 / 50', (e20&&e50)?(e20>e50?'20 вище 50':'20 нижче 50'):'—', (e20&&e50)?(e20>e50?1:-1):0)}
+        ${taLine('Обсяг до сер. 20', volRel?volRel.toFixed(2)+'×':'—', 0)}
+      </div>
+    </div>
+
+    <div class="eyebrow" style="margin-bottom:8px">RSI по таймфреймах</div>
+    <div class="tfrow">
+      ${mtf.map(m=>`<div class="tfcell">
+        <div class="k">${TF_LABEL[m.iv]}</div>
+        <div class="v" style="color:${m.r==null?'var(--txt3)':m.r>70?'var(--down)':m.r<30?'var(--up)':'var(--txt)'}">${m.r!=null?m.r.toFixed(1):'—'}</div>
+      </div>`).join('')}
+      <div class="tfcell">
+        <div class="k">ATR 14</div>
+        <div class="v">${A?(A/last*100).toFixed(2)+'%':'—'}</div>
+      </div>
+      <div class="tfcell">
+        <div class="k">Ширина BB</div>
+        <div class="v">${B?B.width.toFixed(1)+'%':'—'}</div>
+      </div>
+    </div>
+
+    <div class="lv">
+      <div>
+        <div class="cap">Опір — найближчі максимуми</div>
+        ${fmtLv(L.res,'вище')}
+      </div>
+      <div>
+        <div class="cap">Підтримка — найближчі мінімуми</div>
+        ${fmtLv(L.sup,'нижче')}
+      </div>
+    </div>
+
+    <div class="tally">
+      <div class="top">
+        <b style="color:${mood.c}">${mood.t}</b>
+        <span>${bull} з ${total} сигналів бичачі</span>
+      </div>
+      <div class="bar">
+        ${flags.filter(x=>x!==0).map(x=>`<i style="background:${x>0?'var(--up)':'var(--down)'}"></i>`).join('')}
+      </div>
+    </div>
+
+    <div class="warn">
+      Це механічний підрахунок за формулами на історичних свічках — опис того, що вже сталося.
+      Індикатори не передбачають ціну, розходяться між собою й запізнюються на розворотах.
+      Не є інвестиційною рекомендацією.
+    </div>
+  </div>`;
+}
+
+/* ---------- calculator ---------- */
+const K = id => document.getElementById('k-'+id);
+
+function calcInit(){
+  const sel = K('sym');
+  const prev = sel.value;
+  sel.innerHTML = watch.map(w=>`<option value="${w.sym}">${w.sym}/USDT</option>`).join('');
+  if(prev && watch.some(w=>w.sym===prev)) sel.value = prev;
+  else if(active) sel.value = active;
+
+  ['dep','risk','atr','pct','abs','lev'].forEach(id=>{ K(id).oninput = calcRun; });
+  K('entry').oninput = e => { e.target.dataset.touched = '1'; calcRun(); };
+  K('sym').onchange = ()=>{ K('entry').dataset.touched=''; fillEntry(); calcRun(); };
+  K('side').onchange = calcRun;
+  K('mode').onchange = calcRun;
+
+  fillEntry();
+  calcRun();
+}
+
+function fillEntry(){
+  const q = quotes[K('sym').value];
+  if(q && !K('entry').dataset.touched) K('entry').value = q.last;
+}
+
+function calcRun(){
+  const out = document.getElementById('k-out');
+  const mode = K('mode').value;
+  document.getElementById('w-atr').hidden = mode !== 'atr';
+  document.getElementById('w-pct').hidden = mode !== 'pct';
+  document.getElementById('w-abs').hidden = mode !== 'abs';
+
+  const sym = K('sym').value;
+  const dep = +K('dep').value;
+  const riskPct = +K('risk').value;
+  const entry = +K('entry').value;
+  const lev = Math.max(1, +K('lev').value || 1);
+  const long = K('side').value === 'long';
+  const s = stats[sym];
+
+  if(!(dep>0) || !(riskPct>0) || !(entry>0)){
+    out.innerHTML = `<div class="state"><b>Заповни поля</b>Потрібні депозит, відсоток ризику й ціна входу.</div>`;
+    return;
+  }
+
+  let stop, dist;
+  if(mode === 'atr'){
+    const mult = +K('atr').value;
+    if(!s || s.atrPct == null){
+      out.innerHTML = `<div class="state"><b>ATR недоступний</b>Для ${esc(sym)} ще не завантажені денні свічки. Онови сторінку або обери інший спосіб стопу.</div>`;
+      return;
+    }
+    dist = entry * (s.atrPct/100) * mult;
+    stop = long ? entry - dist : entry + dist;
+  } else if(mode === 'pct'){
+    dist = entry * (+K('pct').value)/100;
+    stop = long ? entry - dist : entry + dist;
+  } else {
+    stop = +K('abs').value;
+    if(!(stop>0)){
+      out.innerHTML = `<div class="state"><b>Вкажи ціну стопу</b>Для ${long?'лонга вона має бути нижче':'шорта вона має бути вище'} за ціну входу.</div>`;
+      return;
+    }
+    dist = Math.abs(entry - stop);
+  }
+
+  if(!(dist>0)){
+    out.innerHTML = `<div class="state"><b>Нульова відстань до стопу</b>Стоп збігається з ціною входу — ризик порахувати неможливо.</div>`;
+    return;
+  }
+
+  const wrongSide = long ? stop >= entry : stop <= entry;
+  const riskAmt = dep * riskPct/100;
+  const qty = riskAmt / dist;
+  const notional = qty * entry;
+  const margin = notional / lev;
+  const distPct = dist/entry*100;
+  const liq = long ? entry*(1 - 1/lev) : entry*(1 + 1/lev);
+  const liqBeforeStop = lev > 1 && (long ? liq > stop : liq < stop);
+  const overMargin = margin > dep;
+  const rLvl = n => long ? entry + n*dist : entry - n*dist;
+
+  let alerts = '';
+  if(wrongSide) alerts += `<div class="c-alert"><b>Стоп не з того боку</b>
+    <p>Для ${long?'лонга стоп має бути нижче':'шорта стоп має бути вище'} за ціну входу. Зараз розрахунок безглуздий.</p></div>`;
+  if(liqBeforeStop) alerts += `<div class="c-alert"><b>Ліквідація настане раніше за стоп</b>
+    <p>При плечі ${lev}× ліквідація приблизно на ${money(liq)}, а стоп на ${money(stop)}.
+    Позицію закриє біржа до того, як спрацює твій стоп — реальна втрата буде більшою за розрахункову.
+    Потрібне менше плече або ближчий стоп.</p></div>`;
+  if(overMargin) alerts += `<div class="c-alert soft"><b>Маржі не вистачає</b>
+    <p>Позиція вимагає ${money(margin)} USDT при депозиті ${money(dep)}.
+    Знадобиться більше плече, менший ризик або ближчий стоп.</p></div>`;
+
+  out.innerHTML = alerts + `
+    <div class="c-block">
+      <div class="c-hero">
+        <div class="k">Розмір позиції</div>
+        <div class="v">${qty.toLocaleString('en-US',{maximumFractionDigits: qty<1?6:qty<100?4:2})} ${esc(sym)}</div>
+        <div class="u">${money(notional)} USDT за ціною ${money(entry)}</div>
+      </div>
+      <div class="c-line"><span class="k">Ризик у грошах</span>
+        <span class="v" style="color:var(--down)">−${money(riskAmt)} USDT</span></div>
+      <div class="c-line"><span class="k">Стоп-лос</span>
+        <span class="v">${money(stop)} <span style="color:var(--txt3)">(${distPct.toFixed(2)}%)</span></span></div>
+      <div class="c-line"><span class="k">Потрібна маржа при ${lev}×</span>
+        <span class="v"${overMargin?' style="color:var(--down)"':''}>${money(margin)} USDT</span></div>
+      ${lev>1?`<div class="c-line"><span class="k">Орієнтовна ліквідація</span>
+        <span class="v"${liqBeforeStop?' style="color:var(--down)"':''}>${money(liq)}</span></div>`:''}
+      <div class="c-line"><span class="k">Частка депозиту в позиції</span>
+        <span class="v">${(margin/dep*100).toFixed(1)}%</span></div>
+    </div>
+
+    <div class="c-block">
+      <div class="c-block-t">Цілі за співвідношенням до ризику</div>
+      <div class="c-r">
+        ${[1,2,3].map(n=>`<div>
+          <div class="k">${n}R</div>
+          <div class="v">${money(rLvl(n))}</div>
+          <div class="k" style="color:var(--up);margin-top:3px">+${money(riskAmt*n)}</div>
+        </div>`).join('')}
+      </div>
+    </div>
+
+    <div class="warn">
+      Ліквідація рахується спрощено для ізольованої маржі, без комісій, фандингу й підтримуючої
+      маржі біржі — реальний рівень буде ближчим до входу. Не враховано прослизання: у момент
+      різкого руху стоп може виконатись за гіршою ціною, ніж заявлена. Це арифметика від твоїх
+      вхідних даних, а не рекомендація відкривати позицію.
+    </div>`;
+
+  store.set('calc', JSON.stringify({
+    dep: K('dep').value, risk: K('risk').value, lev: K('lev').value,
+    mode, atr: K('atr').value, pct: K('pct').value
+  }));
+}
+
+async function calcRestore(){
+  try{
+    const raw = await store.get('calc');
+    if(!raw) return;
+    const p = JSON.parse(raw);
+    ['dep','risk','lev','atr','pct'].forEach(id=>{ if(p[id] != null) K(id).value = p[id]; });
+    if(p.mode) K('mode').value = p.mode;
+  }catch(e){}
+}
+
+/* ---------- info ---------- */
+const INFO = [
+{cap:'Основи', items:[
+  {t:'Свічка', g:'один період торгів',
+   b:`<p>Один прямокутник на графіку — це один період. Тіло показує ціни <b>відкриття</b> й <b>закриття</b>, тонкі лінії зверху й знизу — <b>максимум</b> і <b>мінімум</b> за цей період.</p>
+      <p>Зелена: закрилась вище, ніж відкрилась. Червона: навпаки. Довгі тіні означають, що ціну заганяли далеко, але вона повернулась — тобто там був спротив.</p>
+      <p class="i-how">У застосунку: денна свічка = доба торгів. Усі індикатори в «Прогнозах» рахуються саме з денних.</p>`},
+  {t:'Таймфрейм', g:'масштаб одного періоду',
+   b:`<p>Скільки часу вміщує одна свічка: 15 хвилин, година, доба, тиждень. Один і той самий ринок на різних таймфреймах виглядає по-різному — денний може бути висхідним, а годинний одночасно падати.</p>
+      <p>Чим більший таймфрейм, тим менше шуму й тим повільніше змінюється картина. Дрібні таймфрейми дають більше сигналів, але більшість із них — випадкові коливання.</p>
+      <p class="i-how">У застосунку: перемикачі 15х / 1Г / 4Г / 1Д / 1Т над графіком. Теханаліз під графіком перераховується під вибраний.</p>`},
+  {t:'Обсяг', g:'скільки наторгували',
+   b:`<p>Кількість монет, що перейшли з рук у руки за період. Стовпчики під графіком.</p>
+      <p>Сам по собі обсяг нічого не каже — важливе <b>співвідношення до звичайного</b>. Рух ціни на потрійному обсязі означає, що в ньому брали участь багато учасників. Такий самий рух на в'ялому обсязі часто виявляється порожнім.</p>
+      <p class="i-how">У застосунку: рядок «Обсяг до сер. 20» — у скільки разів поточний обсяг більший за середній за 20 періодів. 1.0× — норма, 2.5× — щось сталося.</p>`},
+]},
+
+{cap:'Ковзні середні', items:[
+  {t:'EMA 20 / EMA 50 / EMA 200', g:'згладжена середня ціна',
+   b:`<p>Середня ціна закриття за останні N періодів, де свіжі дні важать більше за старі (E — exponential, експоненційна). Прибирає денний шум і показує напрямок.</p>
+      <ul>
+        <li><b>EMA 20</b> — короткострокова, приблизно місяць торгів. Реагує швидко.</li>
+        <li><b>EMA 50</b> — середньострокова, квартал. Часто працює як динамічна підтримка.</li>
+        <li><b>EMA 200</b> — довгострокова, рік. Умовна межа між биками й ведмедями.</li>
+      </ul>
+      <p>Ціна вище лінії — покупці сильніші на цьому горизонті. Нижче — продавці.</p>
+      <p class="i-how">У застосунку: EMA20 — бурштинова лінія на графіку, EMA50 — сіра. Рядок «До EMA20» показує, на скільки відсотків ціна відірвалась від неї.</p>`},
+  {t:'Золотий хрест / Хрест смерті', g:'перетин двох середніх',
+   b:`<p><b>Золотий хрест</b> — швидка середня перетинає повільну знизу вгору (наприклад EMA50 піднімається над EMA200). Вважається сигналом зміни тренду на висхідний.</p>
+      <p><b>Хрест смерті</b> — дзеркально, швидка провалюється під повільну.</p>
+      <p>Назви драматичні, суть скромніша: це просто констатація, що середня ціна за останній місяць стала вищою за середню за рік. Подія завжди <b>запізнюється</b> — на момент перетину рух уже відбувся.</p>
+      <p class="i-how">У застосунку: у «Розборі» окремі фактори за перетинами EMA20/50 і EMA50/200.</p>`},
+]},
+
+{cap:'Осцилятори', items:[
+  {t:'RSI (14)', g:'швидкість руху, шкала 0–100',
+   b:`<p>Relative Strength Index — порівнює сумарний розмір зростань і падінь за останні 14 періодів. Показує <b>не напрямок, а темп</b>.</p>
+      <div class="i-scale">
+        <div><div class="z" style="color:var(--up)">0–30</div><div class="w">перепродано</div></div>
+        <div><div class="z">30–50</div><div class="w">слабкість</div></div>
+        <div><div class="z">50–70</div><div class="w">сила</div></div>
+        <div><div class="z" style="color:var(--down)">70–100</div><div class="w">перекуплено</div></div>
+      </div>
+      <p>Уайлдер, який придумав RSI, задумував 70 і 30 як <b>рівні уваги, а не сигнали до дії</b>. Це важливо — див. «Перегрітий ріст» нижче.</p>
+      <p class="i-how">У застосунку: шкала з крапкою в «Прогнозах» — позначки на 30, 50 і 70. Плюс RSI одразу по трьох таймфреймах у теханалізі.</p>`},
+  {t:'Дивергенція', g:'розходження ціни й індикатора',
+   b:`<p>Ціна робить новий максимум, а RSI — ні. Тобто зростання триває, але вже на слабшому імпульсі, ніж попереднє.</p>
+      <p>Це те, за чим технічні аналітики стежать насправді — набагато змістовніше за просте «RSI перевалив за 70». Дзеркально працює на дні: ціна нижче, RSI вище.</p>
+      <p>Дивергенція теж не гарантія. Вона може тягнутися тижнями, поки ринок іде далі своєю дорогою.</p>`},
+  {t:'Стохастик %K / %D', g:'позиція в діапазоні, 0–100',
+   b:`<p>Показує, де закрилась ціна всередині діапазону останніх 14 періодів. 100 — рівно на максимумі діапазону, 0 — на мінімумі.</p>
+      <p><b>%K</b> — сира лінія, <b>%D</b> — її згладжена версія. Коли %K перетинає %D знизу вгору, це трактують як пожвавлення. Зони понад 80 і нижче 20 — аналог перекупленості й перепроданості.</p>
+      <p>Стохастик смикається сильніше за RSI й дає більше хибних спрацювань, зате раніше реагує.</p>`},
+  {t:'MACD', g:'різниця двох середніх',
+   b:`<p>Moving Average Convergence Divergence. Лінія MACD — це різниця між EMA12 і EMA26. Сигнальна лінія — EMA9 від неї самої. <b>Гістограма</b> — різниця між ними двома.</p>
+      <p>MACD вище нуля — короткострокова середня вище довгострокової, тобто тренд угору. Гістограма росте — рух прискорюється, зменшується — видихається навіть якщо ціна ще піднімається.</p>
+      <p class="i-how">У застосунку: окремі рядки для лінії й гістограми. Гістограма інформативніша — вона перша показує втому руху.</p>`},
+  {t:'%B Боллінджера', g:'де ціна між смугами, 0–1',
+   b:`<p>Смуги Боллінджера — це середня за 20 періодів плюс-мінус два стандартні відхилення. Вони автоматично розширюються, коли ринок штормить, і стискаються, коли він засинає.</p>
+      <p><b>%B = 1.0</b> — ціна на верхній смузі, <b>0.5</b> — на середній, <b>0</b> — на нижній. Значення понад 1 означає вихід за межі смуги: рідкісна й сильна подія.</p>
+      <p><b>Ширина смуг</b> у відсотках — міра поточної волатильності. Тривале стиснення часто передує різкому руху, але напрямок цього руху смуги не підказують.</p>`},
+]},
+
+{cap:'Волатильність і рівні', items:[
+  {t:'ATR (14)', g:'середній денний розмах',
+   b:`<p>Average True Range — наскільки в середньому ціна проходить за період, з урахуванням розривів між свічками. У застосунку показано у відсотках від ціни.</p>
+      <p>ATR <b>не має напрямку</b>. Це не «добре» й не «погано», а масштаб звичайного руху. ATR 2% означає, що коливання на два відсотки за день для цього активу — рутина, а не подія.</p>
+      <p class="i-how">Найпрактичніше застосування: розуміти, що для BTC з ATR 2.9% і для PUMP з ATR 9.5% однаковий відсоток просадки означає геть різні речі.</p>`},
+  {t:'Підтримка й опір', g:'рівні, де рух гальмував',
+   b:`<p><b>Опір</b> — ціна вище поточної, де раніше зростання зупинялось. <b>Підтримка</b> — нижче, де зупинялось падіння.</p>
+      <p>Логіка проста: там уже стояли заявки, і люди пам'ятають ці рівні. Що більше разів рівень витримував, то більше уваги він притягує.</p>
+      <p>Рівні — це зони, а не точні числа. Пробій одного рівня часто перетворює його на протилежний: пробитий опір стає підтримкою.</p>
+      <p class="i-how">У застосунку: рівні знаходяться автоматично як локальні максимуми й мінімуми на видимій історії, з відстанню у відсотках від поточної ціни.</p>`},
+]},
+
+{cap:'Стани у вердикті', items:[
+  {t:'Висхідний', g:'EMA20 > EMA50, ціна вище EMA20',
+   b:`<p>Обидві умови тренду виконані, і RSI при цьому не в зоні перегріву. Найспокійніший з висхідних станів: рух є, але без ознак ажіотажу.</p>`},
+  {t:'Перегрітий ріст', g:'висхідний тренд + RSI понад 70', open:true,
+   b:`<p>Тренд угору, але зростання йшло швидше за звичайне: за останні 14 днів сума зростань суттєво перевищила суму падінь. RSI 82 у BTC саме про це.</p>
+      <p><b>Головна хиба:</b> вважати, що перекупленість — це сигнал продавати. Це не так. Високий RSI означає, що рух був швидким, а не що він помилковий. У сильних трендах RSI спокійно тримається понад 70 <b>тижнями</b>, і всі, хто виходив на позначці 70, дивились на подальше зростання збоку.</p>
+      <p>Що RSI справді каже: ціна відірвалась від своєї середньої, тож імовірність різкого коливання в найближчі дні вища за звичайну. Напрямок цього коливання він не визначає.</p>
+      <p><b>Три сценарії, і жоден індикатор не скаже, який спрацює:</b></p>
+      <ul>
+        <li><b>Тренд триває.</b> RSI лишається високим, ціна далі росте. Часте в сильних ринках.</li>
+        <li><b>Бічний рух.</b> Ціна стоїть, RSI охолоджується сам собою — без падіння. Найнепомітніший вихід із перегріву.</li>
+        <li><b>Відкат.</b> Ціна повертається до EMA20 або EMA50. Що більший відрив від середньої, то болючіше повернення.</li>
+      </ul>
+      <p>Практично корисніше за сам RSI — рядок <b>«До EMA20»</b>. Він показує розмір відриву. У PUMP там +40%: якщо станеться повернення до середньої, це означає падіння на цю величину. Це не прогноз, а оцінка масштабу.</p>
+      <p class="i-how">Що з цим робити — залежить від твого горизонту, розміру позиції й того, скільки ти готовий втратити. Це параметри, які задаєш тільки ти, і жоден індикатор їх не знає. Застосунок описує стан ринку, а не приймає рішення.</p>`},
+  {t:'Відкат у тренді', g:'EMA20 > EMA50, але ціна нижче EMA20',
+   b:`<p>Середньострокова структура ще висхідна, але ціна провалилась під швидку середню. Або це звичайна пауза в тренді, або перша тріщина.</p>
+      <p>Відрізнити одне від одного в моменті неможливо — розрізняється тільки постфактум, за тим, чи втримався наступний рівень.</p>`},
+  {t:'Відскок', g:'EMA20 < EMA50, але ціна вище EMA20',
+   b:`<p>Загальна структура ще спадна, але ціна відірвалась угору від швидкої середньої. Може бути початком розвороту, а може — короткою передишкою всередині падіння.</p>
+      <p>Такі відскоки в низхідних трендах бувають різкими й переконливими, тому їх регулярно приймають за розворот.</p>`},
+  {t:'Спадний', g:'EMA20 < EMA50, ціна нижче EMA20',
+   b:`<p>Обидві умови проти зростання, RSI не в зоні перепроданості. Дзеркальне відображення «Висхідного».</p>`},
+  {t:'Перепроданий', g:'спадний тренд + RSI нижче 30',
+   b:`<p>Падіння йшло швидше за звичайне. Симетрично до перегрітого росту — і з тією самою хибою навпаки: низький RSI не означає, що пора купувати.</p>
+      <p>У сильних падіннях RSI так само тримається нижче 30 тижнями. «Дешево» й «більше не падатиме» — різні речі.</p>`},
+]},
+];
+
+function renderInfo(){
+  const el = document.getElementById('info');
+  if(el.dataset.done) return;
+  el.innerHTML = `
+    <div class="i-lead">
+      <h2>Що означають ці цифри</h2>
+      <p>Короткий розбір кожного показника, який рахує застосунок. Усе це — формули на історичних цінах:
+      вони описують те, що вже сталося, і не знають ні про новини, ні про твою позицію.
+      Індикатори регулярно суперечать один одному — це нормально й закладено в їхню конструкцію.</p>
+    </div>
+    ${INFO.map(g=>`
+      <div class="i-group">
+        <div class="i-cap">${g.cap}</div>
+        ${g.items.map(i=>`
+          <details class="i-t"${i.open?' open':''}>
+            <summary><span class="i-term">${i.t}</span><span class="i-gloss">${i.g}</span></summary>
+            <div class="i-body">${i.b}</div>
+          </details>`).join('')}
+      </div>`).join('')}
+    <div class="warn">
+      Жоден із цих показників не передбачає ціну. Усі вони запізнюються на розворотах — це наслідок
+      того, що рахуються з минулих свічок. Збіг кількох сигналів підвищує впевненість, але не ймовірність.
+      Не є інвестиційною рекомендацією.
+    </div>`;
+  el.dataset.done = '1';
 }
 
 /* ---------- render: news ---------- */
@@ -718,12 +1595,21 @@ async function refresh(){
       t.classList.add('on');
       document.getElementById('p-' + t.dataset.p).classList.add('on');
       if(t.dataset.p === 'chart') renderChart();
+      if(t.dataset.p === 'info') renderInfo();
+      if(t.dataset.p === 'calc') calcInit();
     };
   });
   document.getElementById('refresh').onclick = refresh;
   document.getElementById('tgo').onclick = addToken;
   document.getElementById('tcancel').onclick = closeAdd;
   document.getElementById('veil').onclick = e => { if(e.target.id === 'veil') closeAdd(); };
+
+  // закриття оверлея «Теханаліз»: хрестик, клік по темному фону, Escape
+  document.getElementById('aclose').onclick = closeAnalysis;
+  document.getElementById('aveil').onclick = e => { if(e.target.id === 'aveil') closeAnalysis(); };
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape') closeAnalysis();
+  });
   document.getElementById('tin').onkeydown = e => {
     if(e.key === 'Enter') addToken();
     if(e.key === 'Escape') closeAdd();
@@ -735,6 +1621,7 @@ async function refresh(){
 
   renderTFs();
   renderTape();
+  await calcRestore();
   await refresh();
   setInterval(()=>{ loadQuotes().then(()=>{ renderTape(); renderRows(); }).catch(()=>{}); }, 60000);
 })();
